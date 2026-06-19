@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUNDV Solar System Template</title>
+  <meta name="description" content="An immersive, animated journey through the planets of our Solar System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <canvas id="starfield"></canvas>
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+
+  <!-- Custom cursor glow -->
+  <div class="cursor-glow"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="brand">
+      <span class="brand-mark"></span>
+      BUNDV<span class="brand-accent"> SOLAR SYSTEM</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#orbit">Orbit</a>
+      <a href="#planets">Planets</a>
+      <a href="#facts">Facts</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-sun"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal">Explore the cosmos</p>
+      <h1 class="hero-title reveal">
+        <span class="line">BUNDV</span>
+        <span class="line gradient-text">SOLAR SYSTEM</span>
+        <span class="line outline-text">TEMPLATE</span>
+      </h1>
+      <p class="hero-sub reveal">
+        A cinematic, scroll-driven tour through the eight planets that orbit our Sun —
+        built with pure HTML, CSS &amp; JavaScript.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#orbit" class="btn btn-primary">Launch the Tour</a>
+        <a href="#planets" class="btn btn-ghost">Browse Planets</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><strong data-count="8">0</strong><span>Planets</span></div>
+        <div class="stat"><strong data-count="1">0</strong><span>Star</span></div>
+        <div class="stat"><strong data-count="200">0</strong><span>+ Moons</span></div>
+        <div class="stat"><strong data-count="46">0</strong><span>Billion km</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span></span>
+      Scroll to orbit
+    </div>
+  </section>
+
+  <!-- Interactive Orbit System -->
+  <section class="orbit-section" id="orbit">
+    <div class="section-head reveal">
+      <span class="kicker">The System</span>
+      <h2>An interactive orbit</h2>
+      <p>Hover or tap any planet to read its story. Every body moves at its own pace.</p>
+    </div>
+
+    <div class="solar-system" id="solarSystem">
+      <div class="sun" data-planet="sun">
+        <div class="sun-core"></div>
+        <div class="sun-glow"></div>
+      </div>
+      <!-- orbits injected by JS -->
+    </div>
+    <p class="orbit-note reveal">Animation is illustrative — distances &amp; speeds are stylised, not to scale.</p>
+  </section>
+
+  <!-- Planet Cards -->
+  <section class="planets-section" id="planets">
+    <div class="section-head reveal">
+      <span class="kicker">Up close</span>
+      <h2>Meet the planets</h2>
+      <p>Eight worlds, each with its own character, climate and story.</p>
+    </div>
+    <div class="planet-grid" id="planetGrid"></div>
+  </section>
+
+  <!-- Facts / parallax band -->
+  <section class="facts-section" id="facts">
+    <div class="section-head reveal">
+      <span class="kicker">Did you know</span>
+      <h2>Cosmic perspective</h2>
+    </div>
+    <div class="facts-grid">
+      <article class="fact reveal">
+        <h3>1,300,000</h3>
+        <p>Earths could fit inside the Sun — it holds 99.8% of the Solar System's mass.</p>
+      </article>
+      <article class="fact reveal">
+        <h3>9.5 years</h3>
+        <p>It took NASA's New Horizons probe to reach Pluto travelling at ~58,000 km/h.</p>
+      </article>
+      <article class="fact reveal">
+        <h3>−224 °C</h3>
+        <p>Uranus is the coldest planet, with the lowest recorded atmospheric temperature.</p>
+      </article>
+      <article class="fact reveal">
+        <h3>1 day = 1 year</h3>
+        <p>On Venus a single day is longer than its entire year around the Sun.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA / Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-glow"></div>
+    <h2 class="reveal">Ready to make it yours?</h2>
+    <p class="reveal">Clone the repository, swap the copy, and launch your own corner of the universe.</p>
+    <a href="#hero" class="btn btn-primary reveal">Back to the top ↑</a>
+    <div class="footer-meta">
+      <span>BUNDV Solar System Template</span>
+      <span>Built with HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Planet detail modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="modal-visual">
+        <canvas class="modal-canvas" id="modalCanvas"></canvas>
+      </div>
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalName"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal-stats" id="modalStats"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/planet-textures.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
